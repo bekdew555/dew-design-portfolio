@@ -1377,13 +1377,28 @@ button {
   justify-content: space-between;
 }
 
+.mobile-scene-badge {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-cobalt-bright);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg-panel);
+}
+
 /* ==========================================================================
-   Responsive Adaptation (Still Locked Stage, Zero Ugly Vertical Scroll)
+   Responsive Adaptation — Tablet & Mobile Native Feel (<= 1024px & <= 768px)
    ========================================================================== */
 @media (max-width: 1024px) {
   .hud-nav-pills,
   .timeline-hint {
     display: none;
+  }
+
+  .mobile-scene-badge {
+    display: inline-flex;
   }
 
   .hero-stage,
@@ -1397,12 +1412,18 @@ button {
 
   .scene {
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     justify-content: flex-start;
-    padding-block: 1.25rem;
+    padding: 1.15rem 1.25rem 1.75rem;
+  }
+
+  .scene[data-scene="2"] {
+    overflow-y: hidden;
+    justify-content: space-between;
   }
 
   .parallax-deck {
-    height: 290px;
+    height: 260px;
   }
 
   .kinetic-marquee {
@@ -1410,18 +1431,414 @@ button {
   }
 
   .mini-core-rates {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cosplay-5-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .social-qr-card {
+    grid-template-columns: 150px 1fr;
+  }
+
+  .social-qr-img {
+    width: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --hud-top: 56px;
+    --hud-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  /* Compact Top HUD */
+  .hud-top {
+    padding-inline: 0.9rem;
+  }
+
+  .hud-brand-name {
+    font-size: 1.05rem;
+  }
+
+  .hud-brand-sub,
+  .rec-badge {
+    display: none;
+  }
+
+  .hud-right {
+    gap: 0.45rem;
+  }
+
+  #hud-book-btn {
+    padding: 0.42rem 0.72rem;
+    font-size: 0.74rem;
+  }
+
+  /* Thumb-Friendly Bottom Timeline Dock with iOS Safe Area */
+  .hud-bottom {
+    padding-inline: 0.75rem;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    gap: 0.55rem;
+    grid-template-columns: auto 1fr;
+  }
+
+  .arrow-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.85rem;
+  }
+
+  .timeline-track {
+    gap: 0.35rem;
+  }
+
+  .timeline-node {
+    min-height: 40px;
+    justify-content: center;
+  }
+
+  .timeline-meta {
+    justify-content: center;
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+  }
+
+  .timeline-meta span:first-child {
+    display: none; /* Hide 00:01 timecode on narrow screens so labels never squeeze */
+  }
+
+  /* Scene 01: Mobile Hero */
+  .scene {
+    padding: 0.95rem 1rem 1.5rem;
+  }
+
+  .hero-stage {
+    gap: 1.15rem;
+  }
+
+  .hero-mega-title {
+    font-size: clamp(2.35rem, 12vw, 3.35rem);
+    margin-top: 0.45rem;
+  }
+
+  .hero-sub-th {
+    font-size: 0.98rem;
+    margin-top: 0.65rem;
+  }
+
+  .hero-desc {
+    font-size: 0.84rem;
+    margin-top: 0.45rem;
+  }
+
+  .hero-cta-group {
+    margin-top: 1rem;
+    gap: 0.55rem;
+  }
+
+  .hero-cta-group .btn {
+    flex: 1 1 auto;
+    padding: 0.68rem 0.95rem;
+    font-size: 0.82rem;
+  }
+
+  .hero-chips {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    font-size: 0.64rem;
+  }
+
+  .hero-chips strong {
+    font-size: 0.8rem;
+  }
+
+  .parallax-deck {
+    height: 205px;
+  }
+
+  .deck-tag {
+    font-size: 0.56rem;
+    padding: 0.18rem 0.4rem;
+  }
+
+  /* Scene 02: Mobile About Me */
+  .about-stage {
+    gap: 1rem;
+  }
+
+  .about-photo-box {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: 200px;
+  }
+
+  .rotating-stamp {
+    width: 78px;
+    height: 78px;
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .scene-title {
+    font-size: 1.55rem;
+  }
+
+  .about-copy {
+    margin-top: 0.65rem;
+    font-size: 0.86rem;
+    gap: 0.5rem;
+  }
+
+  .skill-meters {
+    margin-top: 0.95rem;
+    gap: 0.6rem;
+  }
+
+  .meter-head {
+    font-size: 0.66rem;
+  }
+
+  /* Scene 03: Mobile 3D Coverflow Reel */
+  .reel-header {
+    gap: 0.55rem;
+  }
+
+  .reel-filters {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .reel-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .reel-filter-btn {
+    flex: 0 0 auto;
+    padding: 0.4rem 0.78rem;
+    font-size: 0.7rem;
+  }
+
+  .coverflow-arena {
+    touch-action: pan-y;
+  }
+
+  .cf-card {
+    width: min(245px, 68vw);
+    height: min(325px, 44dvh);
+  }
+
+  .cf-card.is-landscape {
+    width: min(310px, 84vw);
+    height: min(220px, 34dvh);
+  }
+
+  .reel-footer-bar {
+    gap: 0.6rem;
+    padding-top: 0.55rem;
+  }
+
+  .reel-active-info h3 {
+    font-size: 0.98rem;
+  }
+
+  .reel-active-info p {
+    font-size: 0.76rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .reel-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Scene 04: Mobile CGI FX Lab */
+  .cgi-stage-layout {
+    gap: 0.9rem;
+    align-content: start;
+  }
+
+  .cgi-viewport-box {
+    max-height: 40dvh;
+    touch-action: none;
+  }
+
+  .cgi-knob {
+    width: 38px;
+    height: 38px;
+    font-size: 0.85rem;
+  }
+
+  .cgi-badge {
+    font-size: 0.56rem;
+    padding: 0.22rem 0.48rem;
+    top: 0.55rem;
+  }
+
+  .cgi-badge-l { left: 0.55rem; }
+  .cgi-badge-r { right: 0.55rem; }
+
+  .cgi-switcher-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
+  }
+
+  .cgi-mode-card {
     grid-template-columns: 1fr;
+    gap: 0.35rem;
+    padding: 0.4rem;
+  }
+
+  .cgi-mode-card img {
+    width: 100%;
+  }
+
+  .cgi-mode-card strong {
+    font-size: 0.7rem;
+    line-height: 1.25;
+  }
+
+  .cgi-mode-card span {
+    display: none;
+  }
+
+  /* Scene 05: Mobile Rates & Social QR */
+  .booking-stage {
+    justify-content: flex-start;
+    gap: 0.85rem;
+  }
+
+  .deck-switch-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .deck-tab {
+    padding: 0.55rem 0.6rem;
+    font-size: 0.78rem;
+    text-align: center;
+  }
+
+  .mini-core-rates {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .mini-rate-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 0.85rem;
+    gap: 0.75rem;
+  }
+
+  .mini-rate-price {
+    font-size: 1.02rem;
+    margin-top: 0;
+    white-space: nowrap;
+  }
+
+  .mini-rate-sub {
+    display: none;
   }
 
   .cosplay-5-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  #tier-set5 {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .tier-chip {
+    padding: 0.7rem 0.75rem;
+  }
+
+  .tier-chip-price {
+    font-size: 1.12rem;
+  }
+
+  .calc-card {
+    padding: 0.95rem;
+  }
+
+  .calc-total-num {
+    font-size: 1.48rem;
+  }
+
+  .social-deck-grid {
+    gap: 0.9rem;
   }
 
   .social-qr-card {
-    grid-template-columns: 135px 1fr;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 0.85rem;
+    padding: 1.15rem 1rem;
+  }
+
+  .social-qr-card > div {
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .social-qr-img {
-    width: 135px;
+    width: 156px;
+  }
+
+  .social-handle-text {
+    font-size: 1.08rem;
+    max-width: 100%;
+  }
+
+  .social-qr-card .btn {
+    justify-content: center;
+  }
+
+  /* Mobile Lightbox */
+  .lightbox {
+    padding: 0.75rem;
+  }
+
+  .lightbox-box {
+    max-height: 92dvh;
+    overflow-y: auto;
+  }
+
+  .lightbox-media {
+    max-height: 46dvh;
+  }
+
+  .lightbox-media img {
+    max-height: 44dvh;
+  }
+
+  .lightbox-info {
+    padding: 1rem;
+    gap: 1rem;
   }
 }
+

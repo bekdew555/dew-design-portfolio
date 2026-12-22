@@ -42,7 +42,8 @@
   let smoothY = 0.5;
   let warpBoost = 0;
 
-  const streaks = Array.from({ length: 32 }, () => ({
+  const isMobileInit = window.innerWidth <= 768;
+  const streaks = Array.from({ length: isMobileInit ? 16 : 32 }, () => ({
     x: Math.random(),
     y: Math.random(),
     len: 40 + Math.random() * 140,
@@ -166,6 +167,8 @@
   const shutter = document.getElementById('shutter-overlay');
   const shutterLabel = document.getElementById('shutter-label');
 
+  const mobileSceneBadge = document.getElementById('mobile-scene-badge');
+
   let currentScene = 0;
   let isTransitioning = false;
   let wheelLockUntil = 0;
@@ -181,9 +184,13 @@
       scenes.forEach((sc, idx) => {
         sc.classList.toggle('is-active', idx === nextIdx);
         sc.classList.toggle('is-prev', idx < nextIdx);
+        if (idx === nextIdx) sc.scrollTop = 0;
       });
       hudPills.forEach((p, idx) => p.classList.toggle('is-active', idx === nextIdx));
       timelineNodes.forEach((n, idx) => n.classList.toggle('is-active', idx === nextIdx));
+      if (mobileSceneBadge) {
+        mobileSceneBadge.textContent = `0${nextIdx + 1} / 0${scenes.length}`;
+      }
       currentScene = nextIdx;
     };
 
@@ -236,17 +243,23 @@
     { passive: true }
   );
 
-  // Touch swipe left/right switches scenes
+  // Touch swipe left/right with horizontal-vs-vertical disambiguation
   let touchStartX = 0;
+  let touchStartY = 0;
   window.addEventListener('touchstart', (e) => {
     touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
   }, { passive: true });
 
   window.addEventListener('touchend', (e) => {
-    if (e.target.closest('#cgi-stage-box, input[type="range"]')) return;
+    const lb = document.getElementById('lightbox');
+    if (lb && !lb.hidden) return;
+    if (e.target.closest('#cgi-stage-box, input[type="range"], .reel-filters')) return;
+
     const dx = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(dx) > 65) {
-      if (currentScene === 2) {
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      if (currentScene === 2 && e.target.closest('#coverflow-arena')) {
         rotateReel(dx < 0 ? 1 : -1);
       } else {
         goToScene(dx < 0 ? currentScene + 1 : currentScene - 1);
@@ -326,7 +339,8 @@
       const isCenter = offset === 0;
       const hidden = abs > 3;
 
-      const tx = offset * (window.innerWidth < 720 ? 150 : 255);
+      const stepX = window.innerWidth < 520 ? 128 : window.innerWidth < 820 ? 175 : 255;
+      const tx = offset * stepX;
       const tz = isCenter ? 90 : -110 - abs * 65;
       const ry = isCenter ? 0 : offset > 0 ? -36 : 36;
       const sc = isCenter ? 1 : Math.max(0.68, 0.88 - abs * 0.08);
