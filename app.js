@@ -1,562 +1,638 @@
 /* ==========================================================================
-   DEW DESIGN — Portfolio Interactivity & Smart Bundle Calculator
+   DEW DESIGN — KINETIC MOTION GRAPHICS ENGINE
+   60fps Reactive Canvas · Shutter Scene Switcher · 3D Coverflow · Calculator
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  // All 17 real artworks imported from Google Drive folder "Port"
+  // All 17 real artworks from Google Drive "Port"
   const ARTWORKS = [
-    // POSTER DESIGN (8)
-    {
-      id: 'poster-2',
-      category: 'poster',
-      categoryLabel: 'POSTER // AUTOMOTIVE',
-      title: 'Apollo EVO — Hypercar Showcase',
-      caption: 'โปสเตอร์ซูเปอร์คาร์โทนมืดหรูหรา จัดวางองค์ประกอบหลายมุมมองพร้อมโลโก้และ Typography',
-      rateHint: 'เรทงานออกแบบ Poster: ฿70 – ฿3,500',
-      calcMode: 'poster',
-      shape: 'portrait',
-      src: './assets/real/poster/poster-2-apollo.jpg'
-    },
-    {
-      id: 'poster-4',
-      category: 'poster',
-      categoryLabel: 'POSTER // MOTORSPORT',
-      title: 'Kévin Estre — Porsche 24h Le Mans',
-      caption: 'โปสเตอร์นักแข่งและรถ Porsche GT3 โทนสีตัดกันระหว่างแดง Le Mans และเขียว Nürburgring',
-      rateHint: 'เรทงานออกแบบ Poster: ฿70 – ฿3,500',
-      calcMode: 'poster',
-      shape: 'portrait',
-      src: './assets/real/poster/poster-4-kevin.jpg'
-    },
-    {
-      id: 'poster-6',
-      category: 'poster',
-      categoryLabel: 'POSTER // AUTOMOTIVE',
-      title: 'McLaren 765LT — Editorial Layout',
-      caption: 'งานออกแบบโปสเตอร์รถยนต์จัดวางตัวเลขขนาดใหญ่ซ้อนเลเยอร์พร้อมภาพเจาะดีเทลตัวรถ',
-      rateHint: 'เรทงานออกแบบ Poster: ฿70 – ฿3,500',
-      calcMode: 'poster',
-      shape: 'portrait',
-      src: './assets/real/poster/poster-6-canva.jpg'
-    },
-    {
-      id: 'poster-1',
-      category: 'poster',
-      categoryLabel: 'POSTER // ESPORTS',
-      title: 'Air Superiority — Delta Force Esports',
-      caption: 'โปสเตอร์ไฮไลต์สถิติการแข่งขัน Esports (ZTH • HERTAxCL) โทนสีจัดจ้านพร้อมเอฟเฟกต์แสง',
-      rateHint: 'เรทงานออกแบบ Poster: ฿70 – ฿3,500',
-      calcMode: 'poster',
-      shape: 'portrait',
-      src: './assets/real/poster/poster-1-air.jpg'
-    },
-    {
-      id: 'poster-7',
-      category: 'poster',
-      categoryLabel: 'POSTER // ESPORTS KV',
-      title: 'DFI 2026 — Delta Force Invitational',
-      caption: 'คีย์วิชวลโปรโมตทัวร์นาเมนต์เกมและคาแรกเตอร์คอสเพลย์ จัดคอมโพสิชันสามเหลี่ยมพร้อมโลโก้รายการ',
-      rateHint: 'เรทงานออกแบบ Poster: ฿70 – ฿3,500',
-      calcMode: 'poster',
-      shape: 'portrait',
-      src: './assets/real/poster/poster-7-proj6.jpg'
-    },
-    {
-      id: 'poster-3',
-      category: 'poster',
-      categoryLabel: 'POSTER // CONCEPTUAL',
-      title: 'The Underwater War — Fine Art Concept',
-      caption: 'โปสเตอร์แนวเซอร์เรียลจัดวางกรอบหลุยส์ทองตัดกับภาพเรือรบและเครื่องบินรบเหนือเมฆ',
-      rateHint: 'เรทงานออกแบบ Poster: ฿70 – ฿3,500',
-      calcMode: 'poster',
-      shape: 'portrait',
-      src: './assets/real/poster/poster-3-img.jpg'
-    },
-    {
-      id: 'poster-8',
-      category: 'poster',
-      categoryLabel: 'POSTER // CAMPAIGN AD',
-      title: 'SMOKING KILL — Conceptual Print Ad',
-      caption: 'โปสเตอร์โฆษณารณรงค์เชิงแนวคิด เปรียบเทียบควันบุหรี่กับมิสไซล์ตรวจจับความร้อน AIM-9X',
-      rateHint: 'เรทงานออกแบบ Poster: ฿70 – ฿3,500',
-      calcMode: 'poster',
-      shape: 'portrait',
-      src: './assets/real/poster/poster-8-proj8.jpg'
-    },
-    {
-      id: 'poster-5',
-      category: 'poster',
-      categoryLabel: 'POSTER // POP GRAPHIC',
-      title: 'RAY LIGHT — Lamborghini Pop Collage',
-      caption: 'โปสเตอร์แนวป๊อปกราฟิกผสมภาพซูเปอร์คาร์ ขาว-ดำ Halftone และไอคอนโซเชียลสีสันสดใส',
-      rateHint: 'เรทงานออกแบบ Poster: ฿70 – ฿3,500',
-      calcMode: 'poster',
-      shape: 'portrait',
-      src: './assets/real/poster/poster-5-raylight.jpg'
-    },
+    { id: 'poster-2', cat: 'poster', catLabel: 'POSTER // AUTOMOTIVE', title: 'Apollo EVO — Hypercar Showcase', caption: 'โปสเตอร์ซูเปอร์คาร์โทนมืดหรูหรา จัดวางองค์ประกอบหลายมุมมองพร้อม Typography', rate: 'Poster Design: ฿70 – ฿3,500', calcMode: 'poster', landscape: false, src: './assets/real/poster/poster-2-apollo.jpg' },
+    { id: 'poster-4', cat: 'poster', catLabel: 'POSTER // MOTORSPORT', title: 'Kévin Estre — Porsche 24h Le Mans', caption: 'โปสเตอร์นักแข่งและรถ Porsche GT3 โทนสีแดง Le Mans ตัดเขียว Nürburgring', rate: 'Poster Design: ฿70 – ฿3,500', calcMode: 'poster', landscape: false, src: './assets/real/poster/poster-4-kevin.jpg' },
+    { id: 'poster-6', cat: 'poster', catLabel: 'POSTER // AUTOMOTIVE', title: 'McLaren 765LT — Editorial Layout', caption: 'โปสเตอร์รถยนต์จัดวางตัวเลขขนาดใหญ่ซ้อนเลเยอร์พร้อมเจาะดีเทลตัวรถ', rate: 'Poster Design: ฿70 – ฿3,500', calcMode: 'poster', landscape: false, src: './assets/real/poster/poster-6-canva.jpg' },
+    { id: 'poster-1', cat: 'poster', catLabel: 'POSTER // ESPORTS', title: 'Air Superiority — Delta Force', caption: 'โปสเตอร์ไฮไลต์สถิติการแข่งขัน Esports (ZTH • HERTAxCL) โทนสีจัดจ้าน', rate: 'Poster Design: ฿70 – ฿3,500', calcMode: 'poster', landscape: false, src: './assets/real/poster/poster-1-air.jpg' },
+    { id: 'poster-7', cat: 'poster', catLabel: 'POSTER // ESPORTS KV', title: 'DFI 2026 — Delta Force Invitational', caption: 'คีย์วิชวลโปรโมตทัวร์นาเมนต์เกมและคาแรกเตอร์คอสเพลย์คอมโพสิชันสามเหลี่ยม', rate: 'Poster Design: ฿70 – ฿3,500', calcMode: 'poster', landscape: false, src: './assets/real/poster/poster-7-proj6.jpg' },
+    { id: 'poster-3', cat: 'poster', catLabel: 'POSTER // CONCEPTUAL', title: 'The Underwater War — Fine Art', caption: 'โปสเตอร์แนวเซอร์เรียลจัดวางกรอบหลุยส์ทองตัดกับเรือรบและเครื่องบินรบ', rate: 'Poster Design: ฿70 – ฿3,500', calcMode: 'poster', landscape: false, src: './assets/real/poster/poster-3-img.jpg' },
+    { id: 'poster-8', cat: 'poster', catLabel: 'POSTER // CAMPAIGN AD', title: 'SMOKING KILL — Conceptual Print Ad', caption: 'โปสเตอร์รณรงค์เชิงแนวคิด เปรียบเทียบควันบุหรี่กับมิสไซล์ AIM-9X', rate: 'Poster Design: ฿70 – ฿3,500', calcMode: 'poster', landscape: false, src: './assets/real/poster/poster-8-proj8.jpg' },
+    { id: 'poster-5', cat: 'poster', catLabel: 'POSTER // POP GRAPHIC', title: 'RAY LIGHT — Lamborghini Collage', caption: 'โปสเตอร์ป๊อปกราฟิกผสมภาพซูเปอร์คาร์ Halftone และไอคอนสีสันสดใส', rate: 'Poster Design: ฿70 – ฿3,500', calcMode: 'poster', landscape: false, src: './assets/real/poster/poster-5-raylight.jpg' },
 
-    // COSPLAY & PORTRAIT PHOTOGRAPHY (5)
-    {
-      id: 'cos-5',
-      category: 'cosplay',
-      categoryLabel: 'COSPLAY // PORTRAIT',
-      title: 'Ethereal Light — Cosplay Portrait',
-      caption: 'ภาพถ่ายคอสเพลย์โทนสว่างละมุน เก็บรายละเอียดชุดแฟนตาซีและแสงย้อนด้านหลังอย่างนุ่มนวล',
-      rateHint: 'แพ็กเกจถ่ายภาพ Cosplay: เซ็ต 1–5 (฿199 – ฿1,599)',
-      calcMode: 'set3',
-      shape: 'portrait',
-      src: './assets/real/cosplay/cos-5.jpg'
-    },
-    {
-      id: 'cos-4',
-      category: 'cosplay',
-      categoryLabel: 'COSPLAY // OUTDOOR',
-      title: 'Summer Poolside — Natural Sunlight',
-      caption: 'ภาพถ่ายคอสเพลย์กลางแจ้งรับแสงแดดธรรมชาติ โทนสีสดใสคมชัดพร้อมโบเก้ฉากหลังละมุน',
-      rateHint: 'แพ็กเกจถ่ายภาพ Cosplay: เซ็ต 1–5 (฿199 – ฿1,599)',
-      calcMode: 'set2',
-      shape: 'portrait',
-      src: './assets/real/cosplay/cos-4.jpg'
-    },
-    {
-      id: 'cos-3',
-      category: 'cosplay',
-      categoryLabel: 'COSPLAY // INDOOR',
-      title: 'Warm Curtain — Character Portrait',
-      caption: 'ภาพถ่ายคอสเพลย์ในร่มโทนสีอุ่น เรียบหรู เน้นอินเนอร์และท่าโพสที่เป็นธรรมชาติ',
-      rateHint: 'แพ็กเกจถ่ายภาพ Cosplay: เซ็ต 1–5 (฿199 – ฿1,599)',
-      calcMode: 'set2',
-      shape: 'portrait',
-      src: './assets/real/cosplay/cos-3.jpg'
-    },
-    {
-      id: 'cos-1',
-      category: 'cosplay',
-      categoryLabel: 'COSPLAY // DUO STORY',
-      title: 'Dramatic Duo — Warm Chiaroscuro',
-      caption: 'ภาพถ่ายคอสเพลย์คู่แนวเล่าเรื่อง ใช้แสงเงาตัดกันสร้างบรรยากาศอารมณ์ภาพยนตร์',
-      rateHint: 'ถ่ายภาพ Portrait / Cosplay: ฿199 – ฿1,599 หรือ ฿500–1,500/ชม.',
-      calcMode: 'set3',
-      shape: 'square',
-      src: './assets/real/cosplay/cos-1.jpg'
-    },
-    {
-      id: 'cos-2',
-      category: 'cosplay',
-      categoryLabel: 'COSPLAY // MONOCHROME',
-      title: 'Silhouette Noir — Black & White Duo',
-      caption: 'ภาพถ่ายเงาย้อนแสงขาว-ดำ High Contrast ดึงเส้นสายและอารมณ์ของสองตัวละครอย่างชัดเจน',
-      rateHint: 'ถ่ายภาพ Portrait / Cosplay: ฿199 – ฿1,599 หรือ ฿500–1,500/ชม.',
-      calcMode: 'set3',
-      shape: 'square',
-      src: './assets/real/cosplay/cos-2.jpg'
-    },
+    { id: 'cos-5', cat: 'cosplay', catLabel: 'COSPLAY // PORTRAIT', title: 'Ethereal Light — Cosplay Portrait', caption: 'ภาพถ่ายคอสเพลย์โทนสว่างละมุน เก็บรายละเอียดชุดและแสงย้อนด้านหลัง', rate: 'Cosplay Set 1–5: ฿199 – ฿1,599', calcMode: 'set3', landscape: false, src: './assets/real/cosplay/cos-5.jpg' },
+    { id: 'cos-4', cat: 'cosplay', catLabel: 'COSPLAY // OUTDOOR', title: 'Summer Poolside — Natural Sun', caption: 'ภาพถ่ายคอสเพลย์กลางแจ้งรับแสงแดดธรรมชาติ โทนสีสดใสคมชัด', rate: 'Cosplay Set 1–5: ฿199 – ฿1,599', calcMode: 'set2', landscape: false, src: './assets/real/cosplay/cos-4.jpg' },
+    { id: 'cos-3', cat: 'cosplay', catLabel: 'COSPLAY // INDOOR', title: 'Warm Curtain — Character Portrait', caption: 'ภาพถ่ายคอสเพลย์ในร่มโทนสีอุ่น เรียบหรู เน้นอินเนอร์ตัวละคร', rate: 'Cosplay Set 1–5: ฿199 – ฿1,599', calcMode: 'set2', landscape: false, src: './assets/real/cosplay/cos-3.jpg' },
+    { id: 'cos-1', cat: 'cosplay', catLabel: 'COSPLAY // DUO STORY', title: 'Dramatic Duo — Chiaroscuro', caption: 'ภาพถ่ายคอสเพลย์คู่แนวเล่าเรื่อง ใช้แสงเงาตัดกันอารมณ์ภาพยนตร์', rate: 'Portrait / Cosplay: ฿199 – ฿1,599', calcMode: 'set3', landscape: false, src: './assets/real/cosplay/cos-1.jpg' },
+    { id: 'cos-2', cat: 'cosplay', catLabel: 'COSPLAY // MONOCHROME', title: 'Silhouette Noir — B&W Duo', caption: 'ภาพถ่ายเงาย้อนแสงขาว-ดำ High Contrast ดึงเส้นสายและอารมณ์ตัวละคร', rate: 'Portrait / Cosplay: ฿199 – ฿1,599', calcMode: 'set3', landscape: false, src: './assets/real/cosplay/cos-2.jpg' },
 
-    // CGI COSPLAY (4)
-    {
-      id: 'cgi-1',
-      category: 'cgi',
-      categoryLabel: 'CGI COSPLAY // FANTASY',
-      title: 'Crimson Blood Moon & Ancient Ruins',
-      caption: 'ซ้อนฉากทุ่งดอกไม้สีแดง วิหารโบราณ เปียโน และพระจันทร์สีเลือดพร้อมปรับแสงสีให้กลืนกับตัวแบบ',
-      rateHint: 'เรท CGI Cosplay: ฿70 – ฿3,500 (ลด 50% เมื่อจองคู่แพ็กถ่ายภาพ / ฟรีในเซ็ต 5)',
-      calcMode: 'cgi-only',
-      shape: 'landscape',
-      src: './assets/real/cgi/cgi-1.jpg'
-    },
-    {
-      id: 'cgi-2',
-      category: 'cgi',
-      categoryLabel: 'CGI COSPLAY // EVENT VFX',
-      title: 'Event Hall to Fantasy Glow VFX',
-      caption: 'เปลี่ยนภาพถ่ายในฮอลล์งานอีเวนต์ให้มีชีวิตชีวาด้วยเอฟเฟกต์ริบบิ้นแสง ผีเสื้อ และดอกไม้เรืองแสง',
-      rateHint: 'เรท CGI Cosplay: ฿70 – ฿3,500 (ลด 50% เมื่อจองคู่แพ็กถ่ายภาพ / ฟรีในเซ็ต 5)',
-      calcMode: 'cgi-only',
-      shape: 'landscape',
-      src: './assets/real/cgi/cgi-2.jpg'
-    },
-    {
-      id: 'cgi-4',
-      category: 'cgi',
-      categoryLabel: 'CGI COSPLAY // COSMIC',
-      title: 'Starlight Ocean — Full Cosmic CGI',
-      caption: 'แต่งฉากทะเลดวงดาว ผีเสื้อเรืองแสง และท้องฟ้ายามค่ำคืนโทนน้ำเงินครามเชื่อมต่อกับแสงบนตัวแบบ',
-      rateHint: 'เรท CGI Cosplay: ฿70 – ฿3,500 (ลด 50% เมื่อจองคู่แพ็กถ่ายภาพ / ฟรีในเซ็ต 5)',
-      calcMode: 'cgi-only',
-      shape: 'landscape',
-      src: './assets/real/cgi/cgi-4.jpg'
-    },
-    {
-      id: 'cgi-3',
-      category: 'cgi',
-      categoryLabel: 'CGI COSPLAY // CONCEPT',
-      title: 'Sunset Galaxy Portal — Layered CGI',
-      caption: 'คอมโพสิชันแนวแฟนตาซีซ้อนมิติกรอบท้องฟ้ากาแล็กซีตัดกับแสงอาทิตย์ตกและผีเสื้อโปร่งแสง',
-      rateHint: 'เรท CGI Cosplay: ฿70 – ฿3,500 (ลด 50% เมื่อจองคู่แพ็กถ่ายภาพ / ฟรีในเซ็ต 5)',
-      calcMode: 'cgi-only',
-      shape: 'landscape',
-      src: './assets/real/cgi/cgi-3.jpg'
-    }
+    { id: 'cgi-1', cat: 'cgi', catLabel: 'CGI COSPLAY // FANTASY', title: 'Crimson Blood Moon & Ruins', caption: 'ซ้อนฉากทุ่งดอกไม้สีแดง วิหารโบราณ เปียโน และพระจันทร์สีเลือดเต็มเฟรม', rate: 'CGI Cosplay: ฿70 – ฿3,500 (-50% คู่แพ็กถ่าย)', calcMode: 'cgi-only', landscape: true, src: './assets/real/cgi/cgi-1.jpg' },
+    { id: 'cgi-2', cat: 'cgi', catLabel: 'CGI COSPLAY // EVENT VFX', title: 'Event Hall to Fantasy Glow VFX', caption: 'เปลี่ยนภาพถ่ายในฮอลล์อีเวนต์ด้วยเอฟเฟกต์ริบบิ้นแสงและดอกไม้เรืองแสง', rate: 'CGI Cosplay: ฿70 – ฿3,500 (-50% คู่แพ็กถ่าย)', calcMode: 'cgi-only', landscape: true, src: './assets/real/cgi/cgi-2.jpg' },
+    { id: 'cgi-4', cat: 'cgi', catLabel: 'CGI COSPLAY // COSMIC', title: 'Starlight Ocean — Cosmic CGI', caption: 'แต่งฉากทะเลดวงดาว ผีเสื้อเรืองแสง และท้องฟ้ายามค่ำคืนโทนน้ำเงินคราม', rate: 'CGI Cosplay: ฿70 – ฿3,500 (-50% คู่แพ็กถ่าย)', calcMode: 'cgi-only', landscape: true, src: './assets/real/cgi/cgi-4.jpg' },
+    { id: 'cgi-3', cat: 'cgi', catLabel: 'CGI COSPLAY // CONCEPT', title: 'Sunset Galaxy Portal — CGI', caption: 'คอมโพสิชันแฟนตาซีซ้อนมิติกรอบท้องฟ้ากาแล็กซีตัดกับแสงอาทิตย์ตก', rate: 'CGI Cosplay: ฿70 – ฿3,500 (-50% คู่แพ็กถ่าย)', calcMode: 'cgi-only', landscape: true, src: './assets/real/cgi/cgi-3.jpg' }
   ];
 
-  // 1. Mobile Navigation Toggle
-  const menuBtn = document.getElementById('mobile-menu-toggle');
-  const navEl = document.getElementById('primary-nav');
+  // ========================================================================
+  // 1. 60FPS REACTIVE MOTION GRAPHICS BACKGROUND CANVAS
+  // ========================================================================
+  const canvas = document.getElementById('mg-canvas');
+  const ctx = canvas?.getContext('2d');
+  let cw = 0;
+  let ch = 0;
+  let mouseX = 0.5;
+  let mouseY = 0.5;
+  let smoothX = 0.5;
+  let smoothY = 0.5;
+  let warpBoost = 0;
 
-  if (menuBtn && navEl) {
-    menuBtn.addEventListener('click', () => {
-      const open = navEl.classList.toggle('is-open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.textContent = open ? 'CLOSE' : 'MENU';
-    });
+  const streaks = Array.from({ length: 32 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    len: 40 + Math.random() * 140,
+    speed: 0.0007 + Math.random() * 0.0018,
+    alpha: 0.08 + Math.random() * 0.22,
+    hue: Math.random() > 0.72 ? '11, 86%, 55%' : '215, 92%, 62%'
+  }));
 
-    navEl.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navEl.classList.remove('is-open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.textContent = 'MENU';
-      });
-    });
+  function resizeCanvas() {
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = window.innerWidth;
+    ch = window.innerHeight;
+    canvas.width = cw * dpr;
+    canvas.height = ch * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  // 2. Render Portfolio Grid & Filter
-  const worksGrid = document.getElementById('works-grid');
-  const filterTabs = document.querySelectorAll('.filter-tab');
-  let activeFilter = 'all';
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
 
-  function renderWorks() {
-    if (!worksGrid) return;
-    worksGrid.innerHTML = ARTWORKS.map((item) => {
-      const shapeClass =
-        item.shape === 'landscape'
-          ? 'is-landscape'
-          : item.shape === 'square'
-          ? 'is-square'
-          : '';
-      return `
-        <article class="work-card ${shapeClass}" data-category="${item.category}" data-work-id="${item.id}" tabindex="0">
-          <div class="work-thumb">
-            <img src="${item.src}" alt="${item.title}" />
-            <span class="work-zoom-hint">ดูภาพเต็ม ↗</span>
-          </div>
-          <div class="work-cat-row">
-            <span>${item.categoryLabel}</span>
-            <span>DEW DESIGN</span>
-          </div>
-          <h3 class="work-title">${item.title}</h3>
-          <p class="work-caption">${item.caption}</p>
-        </article>
-      `;
-    }).join('');
+  let tick = 0;
+  function animateCanvas() {
+    if (!ctx) return;
+    tick += 0.008 + warpBoost * 0.04;
+    warpBoost *= 0.92;
+    smoothX += (mouseX - smoothX) * 0.07;
+    smoothY += (mouseY - smoothY) * 0.07;
 
-    worksGrid.querySelectorAll('.work-card').forEach((card) => {
-      card.addEventListener('click', () => openLightboxById(card.dataset.workId));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openLightboxById(card.dataset.workId);
+    ctx.clearRect(0, 0, cw, ch);
+
+    // Subtle atmospheric radial spotlight following pointer
+    const px = smoothX * cw;
+    const py = smoothY * ch;
+    const grad = ctx.createRadialGradient(px, py, 20, px, py, Math.max(cw, ch) * 0.55);
+    grad.addColorStop(0, 'hsla(215, 92%, 56%, 0.11)');
+    grad.addColorStop(0.5, 'hsla(11, 86%, 55%, 0.03)');
+    grad.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, cw, ch);
+
+    // Kinetic rotating orbital viewfinder rings
+    const cx = cw * (0.52 + (smoothX - 0.5) * 0.06);
+    const cy = ch * (0.5 + (smoothY - 0.5) * 0.06);
+    const baseR = Math.min(cw, ch) * 0.34;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(tick * 0.35);
+    ctx.strokeStyle = 'hsla(36, 26%, 95%, 0.06)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([12, 18]);
+    ctx.beginPath();
+    ctx.arc(0, 0, baseR, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.rotate(-tick * 0.7);
+    ctx.strokeStyle = 'hsla(215, 92%, 62%, 0.12)';
+    ctx.setLineDash([40, 26, 6, 26]);
+    ctx.beginPath();
+    ctx.arc(0, 0, baseR * 1.24, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // Horizontal motion-graphics kinetic light streaks
+    ctx.setLineDash([]);
+    streaks.forEach((s) => {
+      s.x += s.speed * (1 + warpBoost * 14);
+      if (s.x > 1.2) {
+        s.x = -0.2;
+        s.y = Math.random();
+      }
+      const sx = s.x * cw;
+      const sy = s.y * ch + (smoothY - 0.5) * 28;
+      const g = ctx.createLinearGradient(sx - s.len, sy, sx, sy);
+      g.addColorStop(0, 'transparent');
+      g.addColorStop(1, `hsla(${s.hue}, ${s.alpha + warpBoost * 0.25})`);
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(sx - s.len * (1 + warpBoost * 1.8), sy);
+      ctx.lineTo(sx, sy);
+      ctx.stroke();
+    });
+
+    requestAnimationFrame(animateCanvas);
+  }
+  requestAnimationFrame(animateCanvas);
+
+  // Magnetic Cursor & Hero 3D Parallax Deck
+  const cursorEl = document.getElementById('mg-cursor');
+  const deckCards = document.querySelectorAll('#parallax-deck .deck-card');
+
+  window.addEventListener('pointermove', (e) => {
+    mouseX = e.clientX / window.innerWidth;
+    mouseY = e.clientY / window.innerHeight;
+    if (cursorEl) {
+      cursorEl.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+    }
+    const dx = mouseX - 0.5;
+    const dy = mouseY - 0.5;
+    deckCards.forEach((card) => {
+      const depth = Number(card.dataset.depth || 20);
+      card.style.marginLeft = `${dx * depth}px`;
+      card.style.marginTop = `${dy * depth}px`;
+    });
+  });
+
+  document.addEventListener('mouseover', (e) => {
+    if (!cursorEl) return;
+    const interactive = e.target.closest('button, a, .cf-card, .deck-card, input, select');
+    cursorEl.classList.toggle('is-hover', Boolean(interactive));
+  });
+
+  // ========================================================================
+  // 2. ZERO-SCROLL 5-SCENE ENGINE WITH SHUTTER WIPE TRANSITION
+  // ========================================================================
+  const scenes = Array.from(document.querySelectorAll('.scene'));
+  const hudPills = Array.from(document.querySelectorAll('.hud-pill'));
+  const timelineNodes = Array.from(document.querySelectorAll('.timeline-node'));
+  const shutter = document.getElementById('shutter-overlay');
+  const shutterLabel = document.getElementById('shutter-label');
+
+  let currentScene = 0;
+  let isTransitioning = false;
+  let wheelLockUntil = 0;
+
+  function goToScene(targetIdx, skipShutter = false) {
+    const nextIdx = (targetIdx + scenes.length) % scenes.length;
+    if (nextIdx === currentScene || isTransitioning) return;
+
+    isTransitioning = true;
+    warpBoost = 1;
+
+    const applySwitch = () => {
+      scenes.forEach((sc, idx) => {
+        sc.classList.toggle('is-active', idx === nextIdx);
+        sc.classList.toggle('is-prev', idx < nextIdx);
+      });
+      hudPills.forEach((p, idx) => p.classList.toggle('is-active', idx === nextIdx));
+      timelineNodes.forEach((n, idx) => n.classList.toggle('is-active', idx === nextIdx));
+      currentScene = nextIdx;
+    };
+
+    if (skipShutter || !shutter) {
+      applySwitch();
+      isTransitioning = false;
+      return;
+    }
+
+    shutterLabel.textContent = scenes[nextIdx].dataset.label || `SCENE 0${nextIdx + 1}`;
+    shutter.classList.remove('is-wiping');
+    void shutter.offsetWidth;
+    shutter.classList.add('is-wiping');
+
+    setTimeout(applySwitch, 240);
+    setTimeout(() => {
+      shutter.classList.remove('is-wiping');
+      isTransitioning = false;
+    }, 580);
+  }
+
+  document.querySelectorAll('[data-goto]').forEach((el) => {
+    el.addEventListener('click', () => goToScene(Number(el.dataset.goto)));
+  });
+
+  document.getElementById('scene-prev-btn')?.addEventListener('click', () => goToScene(currentScene - 1));
+  document.getElementById('scene-next-btn')?.addEventListener('click', () => goToScene(currentScene + 1));
+
+  // Mouse wheel triggers horizontal scene switch (NEVER vertical page scroll)
+  window.addEventListener(
+    'wheel',
+    (e) => {
+      const lb = document.getElementById('lightbox');
+      if (lb && !lb.hidden) return;
+      if (window.innerWidth <= 1024) return; // allow touch/small-screen internal scroll safety
+
+      const now = Date.now();
+      if (now < wheelLockUntil) return;
+      const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(delta) < 22) return;
+
+      wheelLockUntil = now + 720;
+      if (currentScene === 2 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        // Horizontal trackpad gesture in 3D Reel rotates carousel!
+        rotateReel(delta > 0 ? 1 : -1);
+      } else {
+        goToScene(delta > 0 ? currentScene + 1 : currentScene - 1);
+      }
+    },
+    { passive: true }
+  );
+
+  // Touch swipe left/right switches scenes
+  let touchStartX = 0;
+  window.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+
+  window.addEventListener('touchend', (e) => {
+    if (e.target.closest('#cgi-stage-box, input[type="range"]')) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 65) {
+      if (currentScene === 2) {
+        rotateReel(dx < 0 ? 1 : -1);
+      } else {
+        goToScene(dx < 0 ? currentScene + 1 : currentScene - 1);
+      }
+    }
+  }, { passive: true });
+
+  // Keyboard navigation: Arrows & 1–5
+  document.addEventListener('keydown', (e) => {
+    const lb = document.getElementById('lightbox');
+    if (lb && !lb.hidden) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightboxAt(lbIndex - 1);
+      if (e.key === 'ArrowRight') openLightboxAt(lbIndex + 1);
+      return;
+    }
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (e.key === 'ArrowRight') goToScene(currentScene + 1);
+    if (e.key === 'ArrowLeft') goToScene(currentScene - 1);
+    if (['1', '2', '3', '4', '5'].includes(e.key)) {
+      goToScene(Number(e.key) - 1);
+    }
+  });
+
+  // ========================================================================
+  // 3. SCENE 03: 3D COVERFLOW ARCHIVE REEL (ALL 17 ARTWORKS)
+  // ========================================================================
+  const cfArena = document.getElementById('coverflow-arena');
+  const rfBtns = document.querySelectorAll('.reel-filter-btn');
+  const reelCat = document.getElementById('reel-active-cat');
+  const reelTitle = document.getElementById('reel-active-title');
+  const reelCaption = document.getElementById('reel-active-caption');
+  const reelCounter = document.getElementById('reel-counter');
+
+  let filteredWorks = [...ARTWORKS];
+  let reelIndex = 0;
+
+  function buildCoverFlow() {
+    if (!cfArena) return;
+    cfArena.innerHTML = filteredWorks
+      .map(
+        (item, idx) => `
+      <article class="cf-card ${item.landscape ? 'is-landscape' : ''}" data-cf-idx="${idx}">
+        <img src="${item.src}" alt="${item.title}" />
+      </article>
+    `
+      )
+      .join('');
+
+    cfArena.querySelectorAll('.cf-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const idx = Number(card.dataset.cfIdx);
+        if (idx === reelIndex) {
+          openLightboxAt(idx);
+        } else {
+          reelIndex = idx;
+          layoutCoverFlow();
         }
       });
     });
+
+    layoutCoverFlow();
   }
 
-  function applyFilter(filter) {
-    activeFilter = filter;
-    filterTabs.forEach((t) => t.classList.toggle('is-active', t.dataset.filter === filter));
-    document.querySelectorAll('.work-card').forEach((card) => {
-      card.hidden = !(filter === 'all' || card.dataset.category === filter);
+  function layoutCoverFlow() {
+    const cards = cfArena?.querySelectorAll('.cf-card') || [];
+    const total = filteredWorks.length;
+    if (!total) return;
+
+    cards.forEach((card, idx) => {
+      let offset = idx - reelIndex;
+      // Wrap circularly for seamless infinite 3D deck feel
+      if (offset > total / 2) offset -= total;
+      if (offset < -total / 2) offset += total;
+
+      const abs = Math.abs(offset);
+      const isCenter = offset === 0;
+      const hidden = abs > 3;
+
+      const tx = offset * (window.innerWidth < 720 ? 150 : 255);
+      const tz = isCenter ? 90 : -110 - abs * 65;
+      const ry = isCenter ? 0 : offset > 0 ? -36 : 36;
+      const sc = isCenter ? 1 : Math.max(0.68, 0.88 - abs * 0.08);
+
+      card.classList.toggle('is-center', isCenter);
+      card.style.opacity = hidden ? '0' : isCenter ? '1' : String(Math.max(0.28, 0.78 - abs * 0.2));
+      card.style.pointerEvents = hidden ? 'none' : 'auto';
+      card.style.zIndex = String(20 - abs);
+      card.style.filter = isCenter ? 'none' : 'brightness(0.62)';
+      card.style.transform = `translate3d(${tx}px, 0, ${tz}px) rotateY(${ry}deg) scale(${sc})`;
     });
-  }
 
-  renderWorks();
-  filterTabs.forEach((tab) => {
-    tab.addEventListener('click', () => applyFilter(tab.dataset.filter));
-  });
-
-  // 3. Lightbox Modal with Prev / Next Navigation
-  const lightbox = document.getElementById('artwork-lightbox');
-  const lbImg = document.getElementById('lightbox-img');
-  const lbCat = document.getElementById('lightbox-cat');
-  const lbTitle = document.getElementById('lightbox-title');
-  const lbDesc = document.getElementById('lightbox-desc');
-  const lbRate = document.getElementById('lightbox-rate');
-  const lbClose = document.getElementById('lightbox-close-btn');
-  const lbPrev = document.getElementById('lightbox-prev-btn');
-  const lbNext = document.getElementById('lightbox-next-btn');
-  const lbBook = document.getElementById('lightbox-book-btn');
-
-  let currentLightboxIndex = 0;
-
-  function showLightboxIndex(idx) {
-    const safeIdx = (idx + ARTWORKS.length) % ARTWORKS.length;
-    currentLightboxIndex = safeIdx;
-    const item = ARTWORKS[safeIdx];
-    lbImg.src = item.src;
-    lbImg.alt = item.title;
-    lbCat.textContent = item.categoryLabel;
-    lbTitle.textContent = item.title;
-    lbDesc.textContent = item.caption;
-    lbRate.textContent = item.rateHint;
-    lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-
-  function openLightboxById(workId) {
-    const idx = ARTWORKS.findIndex((w) => w.id === workId);
-    if (idx >= 0) {
-      showLightboxIndex(idx);
-      lbClose.focus();
+    const active = filteredWorks[reelIndex];
+    if (active) {
+      reelCat.textContent = active.catLabel;
+      reelTitle.textContent = active.title;
+      reelCaption.textContent = active.caption;
+      reelCounter.textContent = `${String(reelIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
     }
   }
 
-  function closeLightbox() {
-    if (!lightbox || lightbox.hidden) return;
-    lightbox.hidden = true;
-    document.body.style.overflow = '';
+  function rotateReel(dir) {
+    if (!filteredWorks.length) return;
+    reelIndex = (reelIndex + dir + filteredWorks.length) % filteredWorks.length;
+    layoutCoverFlow();
   }
 
-  lbClose?.addEventListener('click', closeLightbox);
-  lbPrev?.addEventListener('click', () => showLightboxIndex(currentLightboxIndex - 1));
-  lbNext?.addEventListener('click', () => showLightboxIndex(currentLightboxIndex + 1));
+  document.getElementById('reel-prev-btn')?.addEventListener('click', () => rotateReel(-1));
+  document.getElementById('reel-next-btn')?.addEventListener('click', () => rotateReel(1));
+  document.getElementById('reel-inspect-btn')?.addEventListener('click', () => openLightboxAt(reelIndex));
+
+  rfBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      rfBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      filteredWorks = f === 'all' ? [...ARTWORKS] : ARTWORKS.filter((w) => w.cat === f);
+      reelIndex = 0;
+      buildCoverFlow();
+    });
+  });
+
+  buildCoverFlow();
+  window.addEventListener('resize', layoutCoverFlow);
+
+  // ========================================================================
+  // 4. LIGHTBOX INSPECTOR
+  // ========================================================================
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCat = document.getElementById('lb-cat');
+  const lbTitle = document.getElementById('lb-title');
+  const lbDesc = document.getElementById('lb-desc');
+  const lbRate = document.getElementById('lb-rate');
+  let lbIndex = 0;
+
+  function openLightboxAt(idx) {
+    if (!filteredWorks.length || !lightbox) return;
+    lbIndex = (idx + filteredWorks.length) % filteredWorks.length;
+    const item = filteredWorks[lbIndex];
+    lbImg.src = item.src;
+    lbImg.alt = item.title;
+    lbCat.textContent = item.catLabel;
+    lbTitle.textContent = item.title;
+    lbDesc.textContent = item.caption;
+    lbRate.textContent = item.rate;
+    lightbox.hidden = false;
+  }
+
+  function closeLightbox() {
+    if (lightbox) lightbox.hidden = true;
+  }
+
+  document.getElementById('lb-close-btn')?.addEventListener('click', closeLightbox);
+  document.getElementById('lb-prev-btn')?.addEventListener('click', () => openLightboxAt(lbIndex - 1));
+  document.getElementById('lb-next-btn')?.addEventListener('click', () => openLightboxAt(lbIndex + 1));
   lightbox?.addEventListener('click', (e) => {
     if (e.target === lightbox) closeLightbox();
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (lightbox && !lightbox.hidden) {
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') showLightboxIndex(currentLightboxIndex - 1);
-      if (e.key === 'ArrowRight') showLightboxIndex(currentLightboxIndex + 1);
+  document.getElementById('lb-book-btn')?.addEventListener('click', () => {
+    const item = filteredWorks[lbIndex];
+    closeLightbox();
+    selectBookingDeck('rates');
+    if (item) {
+      setCalculatorMode(item.calcMode || 'poster', item.calcMode === 'set5');
     }
+    goToScene(4);
   });
 
-  // Mini CGI Spotlight Cards open lightbox too
-  document.querySelectorAll('.cgi-mini-card').forEach((card) => {
-    card.addEventListener('click', () => openLightboxById(card.dataset.openWork));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openLightboxById(card.dataset.openWork);
-      }
-    });
-  });
-
-  // 4. Interactive CGI Comparison Slider
-  const cgiStage = document.getElementById('cgi-stage');
+  // ========================================================================
+  // 5. SCENE 04: CGI COSPLAY INTERACTIVE FX LAB
+  // ========================================================================
+  const cgiBox = document.getElementById('cgi-stage-box');
   const cgiSlider = document.getElementById('cgi-slider');
-  const cgiReadout = document.getElementById('cgi-readout');
-  const presetBtns = document.querySelectorAll('.preset-btn');
+  const cgiBaseImg = document.getElementById('cgi-img-base');
+  const cgiTopClip = document.getElementById('cgi-before-clip');
+  const cgiDivider = document.getElementById('cgi-divider');
+  const cgiBadgeL = document.getElementById('cgi-badge-l');
+  const cgiBadgeR = document.getElementById('cgi-badge-r');
+  const cgiModeCards = document.querySelectorAll('.cgi-mode-card');
 
   function setCgiSplit(val) {
-    const pct = Math.max(0, Math.min(100, Number(val)));
-    if (cgiStage) cgiStage.style.setProperty('--split', `${pct}%`);
-    if (cgiSlider) cgiSlider.value = String(pct);
-    if (cgiReadout) {
-      if (pct === 100) cgiReadout.textContent = 'VIEWING // SUNSET GALAXY PORTAL';
-      else if (pct === 0) cgiReadout.textContent = 'VIEWING // COSMIC OCEAN STARLIGHT';
-      else cgiReadout.textContent = `SPLIT VIEW // ${pct}% : ${100 - pct}%`;
-    }
-    presetBtns.forEach((b) => b.classList.toggle('is-active', Number(b.dataset.split) === pct));
+    if (!cgiBox) return;
+    cgiBox.style.setProperty('--split', `${val}%`);
+    if (cgiSlider) cgiSlider.value = String(val);
   }
 
   cgiSlider?.addEventListener('input', (e) => setCgiSplit(e.target.value));
-  presetBtns.forEach((btn) => btn.addEventListener('click', () => setCgiSplit(btn.dataset.split)));
 
-  // 5. Smart Rate Calculator (Exact Dew design Prices + 50% CGI Bundle Discount)
-  const serviceSelect = document.getElementById('calc-service');
-  const customWrap = document.getElementById('custom-price-wrap');
-  const customLabel = document.getElementById('custom-range-label');
-  const customRange = document.getElementById('calc-custom-range');
-  const customReadout = document.getElementById('custom-range-readout');
-
-  const cgiAddonContainer = document.getElementById('cgi-addon-container');
-  const cgiCheckbox = document.getElementById('calc-add-cgi');
-  const cgiHint = document.getElementById('cgi-addon-hint');
-  const cgiSliderWrap = document.getElementById('cgi-tier-slider-wrap');
-  const cgiPriceRange = document.getElementById('calc-cgi-price');
-  const cgiPriceReadout = document.getElementById('cgi-range-readout');
-
-  const summaryLinesEl = document.getElementById('summary-lines');
-  const summaryTotalEl = document.getElementById('summary-total-price');
-  const copyEstimateBtn = document.getElementById('copy-estimate-btn');
-  const calcStatusMsg = document.getElementById('calc-status-msg');
-
-  const PACKAGES = {
-    set1: { label: 'Cosplay เซ็ต 1 (ได้ภาพ 30 ใบ)', price: 199, isPhoto: true, freeCgi: false },
-    set2: { label: 'Cosplay เซ็ต 2 (ได้ภาพ 100–120 ใบ)', price: 399, isPhoto: true, freeCgi: false },
-    set3: { label: 'Cosplay เซ็ต 3 (ได้ภาพ 150–200 ใบ)', price: 799, isPhoto: true, freeCgi: false },
-    set4: { label: 'Cosplay เซ็ต 4 (ได้ภาพ 300 ใบ)', price: 999, isPhoto: true, freeCgi: false },
-    set5: { label: 'Cosplay เซ็ต 5 (ภาพไม่จำกัด + ฟรี CGI)', price: 1599, isPhoto: true, freeCgi: true },
-    hourly: { label: 'ถ่ายภาพ Portrait / ทั่วไป (รายชั่วโมง)', min: 500, max: 1500, defaultVal: 800, isPhoto: true, freeCgi: false },
-    poster: { label: 'ออกแบบ Poster Design', min: 70, max: 3500, defaultVal: 500, isPhoto: false, freeCgi: false },
-    'cgi-only': { label: 'ทำ CGI Cosplay (ส่งไฟล์มาทำอย่างเดียว)', min: 70, max: 3500, defaultVal: 600, isPhoto: false, freeCgi: false }
-  };
-
-  function fmt(num) {
-    return '฿' + Math.round(num).toLocaleString('th-TH');
-  }
-
-  function configureRangeForMode(mode) {
-    const pkg = PACKAGES[mode];
-    if (pkg.min !== undefined) {
-      customWrap.hidden = false;
-      customRange.min = String(pkg.min);
-      customRange.max = String(pkg.max);
-      customRange.value = String(pkg.defaultVal);
-      if (mode === 'hourly') {
-        customLabel.textContent = 'เรทถ่ายภาพรายชั่วโมง (฿500 – ฿1,500 / ชม.)';
-      } else if (mode === 'poster') {
-        customLabel.textContent = 'งบประมาณงานโปสเตอร์ (฿70 – ฿3,500)';
-      } else {
-        customLabel.textContent = 'เรทงาน CGI Cosplay (฿70 – ฿3,500)';
-      }
-    } else {
-      customWrap.hidden = true;
-    }
-  }
-
-  let latestSummaryText = '';
-
-  function updateCalculator() {
-    const mode = serviceSelect.value;
-    const pkg = PACKAGES[mode];
-    const basePrice = pkg.price !== undefined ? pkg.price : Number(customRange.value);
-
-    if (!customWrap.hidden) {
-      customReadout.textContent = mode === 'hourly' ? `${fmt(basePrice)} / ชม.` : fmt(basePrice);
-    }
-
-    // Show CGI add-on option for photo packages (sets 1-5 & hourly)
-    cgiAddonContainer.hidden = !pkg.isPhoto;
-    const addCgi = pkg.isPhoto && cgiCheckbox.checked;
-
-    const cgiNormal = Number(cgiPriceRange.value);
-    cgiPriceReadout.textContent = fmt(cgiNormal);
-
-    let rowsHtml = `
-      <div class="summary-row">
-        <span>${pkg.label}</span>
-        <span>${fmt(basePrice)}</span>
-      </div>
-    `;
-    let textLines = [
-      '=== DEW DESIGN // สอบถามคิวงานและประเมินราคา ===',
-      `บริการหลัก: ${pkg.label} (${fmt(basePrice)})`
-    ];
-
-    let total = basePrice;
-
-    if (pkg.isPhoto) {
-      if (pkg.freeCgi) {
-        cgiSliderWrap.hidden = true;
-        cgiHint.textContent = 'เซ็ต 5 รวมสิทธิ์แถมฟรี CGI Cosplay ในแพ็กเกจแล้ว!';
-        if (addCgi) {
-          rowsHtml += `
-            <div class="summary-row is-discount">
-              <span>+ สิทธิ์พิเศษ CGI Cosplay (แถมในเซ็ต 5)</span>
-              <span>ฟรี (฿0)</span>
-            </div>
-          `;
-          textLines.push('CGI Cosplay: ฟรี (รวมอยู่ในแพ็กเกจเซ็ต 5)');
-        }
-      } else {
-        cgiSliderWrap.hidden = !addCgi;
-        cgiHint.textContent = 'โปรโมชันพิเศษ: ลดค่า CGI Cosplay ทันที 50% เมื่อจองคู่กับแพ็กถ่ายภาพ!';
-        if (addCgi) {
-          const discounted = Math.round(cgiNormal * 0.5);
-          const saved = cgiNormal - discounted;
-          total += discounted;
-          rowsHtml += `
-            <div class="summary-row">
-              <span>+ CGI Cosplay (เรทปกติ ${fmt(cgiNormal)})</span>
-              <span>${fmt(cgiNormal)}</span>
-            </div>
-            <div class="summary-row is-discount">
-              <span>ส่วนลดแพ็กคู่ถ่ายภาพ (-50%)</span>
-              <span>-${fmt(saved)}</span>
-            </div>
-          `;
-          textLines.push(`เพิ่ม CGI Cosplay: เรทปกติ ${fmt(cgiNormal)} → ลด 50% เหลือ ${fmt(discounted)}`);
-        }
-      }
-    }
-
-    summaryLinesEl.innerHTML = rowsHtml;
-    summaryTotalEl.textContent = fmt(total);
-
-    textLines.push(`ยอดประเมินสุทธิ: ${fmt(total)}`);
-    textLines.push('ติดต่อผ่านเว็บไซต์ Dew design (IG: @dedewsirawich / TikTok: @daaasirawit)');
-    latestSummaryText = textLines.join('\n');
-  }
-
-  serviceSelect?.addEventListener('change', () => {
-    configureRangeForMode(serviceSelect.value);
-    updateCalculator();
-  });
-  customRange?.addEventListener('input', updateCalculator);
-  cgiCheckbox?.addEventListener('change', updateCalculator);
-  cgiPriceRange?.addEventListener('input', updateCalculator);
-
-  configureRangeForMode(serviceSelect.value);
-  updateCalculator();
-
-  // Jump buttons from Rate Cards, Tiers, and Lightbox
-  function jumpToCalculator(mode, enableCgi) {
-    serviceSelect.value = mode;
-    configureRangeForMode(mode);
-    if (typeof enableCgi === 'boolean') {
-      cgiCheckbox.checked = enableCgi;
-    }
-    updateCalculator();
-    document.getElementById('price-calculator')?.scrollIntoView({ behavior: 'smooth' });
-  }
-
-  document.querySelectorAll('.select-cosplay-tier').forEach((btn) => {
-    btn.addEventListener('click', () => jumpToCalculator(btn.dataset.tier, btn.dataset.tier === 'set5'));
-  });
-
-  document.querySelectorAll('.quick-calc-btn').forEach((btn) => {
+  cgiModeCards.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const m = btn.dataset.presetMode;
-      if (m === 'cgi-bundle') {
-        jumpToCalculator('set2', true);
-      } else {
-        jumpToCalculator(m, false);
+      const mode = btn.dataset.cgiMode;
+      cgiModeCards.forEach((b) => b.classList.toggle('is-active', b === btn));
+
+      if (mode === 'split') {
+        cgiBaseImg.src = './assets/real/cgi/cgi-4.jpg';
+        cgiTopClip.hidden = false;
+        cgiDivider.hidden = false;
+        cgiSlider.hidden = false;
+        cgiBadgeL.hidden = false;
+        cgiBadgeL.textContent = 'LAYER A // SUNSET GALAXY';
+        cgiBadgeR.textContent = 'LAYER B // COSMIC OCEAN';
+        setCgiSplit(50);
+      } else if (mode === 'bloodmoon') {
+        cgiBaseImg.src = './assets/real/cgi/cgi-1.jpg';
+        cgiTopClip.hidden = true;
+        cgiDivider.hidden = true;
+        cgiSlider.hidden = true;
+        cgiBadgeL.hidden = true;
+        cgiBadgeR.textContent = 'CGI VFX // CRIMSON BLOOD MOON';
+      } else if (mode === 'eventglow') {
+        cgiBaseImg.src = './assets/real/cgi/cgi-2.jpg';
+        cgiTopClip.hidden = true;
+        cgiDivider.hidden = true;
+        cgiSlider.hidden = true;
+        cgiBadgeL.hidden = true;
+        cgiBadgeR.textContent = 'CGI VFX // EVENT FLOOR TO FANTASY';
       }
     });
   });
 
-  lbBook?.addEventListener('click', () => {
-    const item = ARTWORKS[currentLightboxIndex];
-    closeLightbox();
-    jumpToCalculator(item.calcMode || 'poster', item.calcMode === 'set5');
+  document.getElementById('cgi-to-calc-btn')?.addEventListener('click', () => {
+    selectBookingDeck('rates');
+    setCalculatorMode('set2', true);
+    goToScene(4);
   });
 
-  // Copy Brief & Copy Social Handles
-  copyEstimateBtn?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(latestSummaryText);
-      calcStatusMsg.textContent = 'คัดลอกสรุปบรีฟเรียบร้อยแล้ว! สามารถกดวางส่งในแชท IG (@dedewsirawich) หรือ TikTok (@daaasirawit) ได้ทันที';
-    } catch (_e) {
-      calcStatusMsg.textContent = 'เตรียมข้อมูลสรุปบรีฟพร้อมแล้ว สามารถทักแชทแจ้งแพ็กเกจที่เลือกได้ทาง IG @dedewsirawich ครับ';
+  // ========================================================================
+  // 6. SCENE 05: RATES + 50% CGI DISCOUNT CALCULATOR + SOCIAL QR HUB
+  // ========================================================================
+  const deckTabs = document.querySelectorAll('.deck-tab');
+  const panelRates = document.getElementById('panel-rates');
+  const panelSocial = document.getElementById('panel-social');
+
+  function selectBookingDeck(tabName) {
+    deckTabs.forEach((t) => t.classList.toggle('is-active', t.dataset.deckTab === tabName));
+    if (panelRates) panelRates.hidden = tabName !== 'rates';
+    if (panelSocial) panelSocial.hidden = tabName !== 'social';
+  }
+
+  deckTabs.forEach((t) => t.addEventListener('click', () => selectBookingDeck(t.dataset.deckTab)));
+
+  document.getElementById('hud-book-btn')?.addEventListener('click', () => {
+    selectBookingDeck('social');
+    goToScene(4);
+  });
+  document.getElementById('about-social-btn')?.addEventListener('click', () => {
+    selectBookingDeck('social');
+    goToScene(4);
+  });
+  document.getElementById('jump-social-tab-btn')?.addEventListener('click', () => selectBookingDeck('social'));
+
+  // Smart Calculator Logic
+  const serviceSel = document.getElementById('calc-service');
+  const customWrap = document.getElementById('custom-slider-wrap');
+  const customLabel = document.getElementById('custom-slider-label');
+  const customValEl = document.getElementById('custom-slider-val');
+  const customRange = document.getElementById('calc-custom-range');
+
+  const cgiAddonWrap = document.getElementById('cgi-addon-wrap');
+  const cgiCheck = document.getElementById('calc-add-cgi');
+  const cgiToggleText = document.getElementById('cgi-toggle-text');
+  const cgiPriceWrap = document.getElementById('cgi-price-slider-wrap');
+  const cgiRange = document.getElementById('calc-cgi-range');
+  const cgiValEl = document.getElementById('cgi-price-val');
+
+  const calcLines = document.getElementById('calc-lines');
+  const calcTotal = document.getElementById('calc-total');
+  const copyToast = document.getElementById('copy-toast');
+  const tierChips = document.querySelectorAll('.tier-chip');
+
+  const PACKAGES = {
+    set1: { label: 'Cosplay เซ็ต 1 (30 ใบ)', price: 199, photo: true, freeCgi: false },
+    set2: { label: 'Cosplay เซ็ต 2 (100–120 ใบ)', price: 399, photo: true, freeCgi: false },
+    set3: { label: 'Cosplay เซ็ต 3 (150–200 ใบ)', price: 799, photo: true, freeCgi: false },
+    set4: { label: 'Cosplay เซ็ต 4 (300 ใบ)', price: 999, photo: true, freeCgi: false },
+    set5: { label: 'Cosplay เซ็ต 5 (ไม่จำกัด + ฟรี CGI)', price: 1599, photo: true, freeCgi: true },
+    hourly: { label: 'ถ่ายภาพ Portrait (รายชั่วโมง)', min: 500, max: 1500, def: 800, photo: true, freeCgi: false },
+    poster: { label: 'ออกแบบ Poster Design', min: 70, max: 3500, def: 500, photo: false, freeCgi: false },
+    'cgi-only': { label: 'ทำ CGI Cosplay (ส่งไฟล์มาทำ)', min: 70, max: 3500, def: 600, photo: false, freeCgi: false }
+  };
+
+  const fmt = (n) => '฿' + Math.round(n).toLocaleString('th-TH');
+  let latestBrief = '';
+
+  function syncRangeConfig(mode) {
+    const p = PACKAGES[mode];
+    if (p.min !== undefined) {
+      customWrap.hidden = false;
+      customRange.min = String(p.min);
+      customRange.max = String(p.max);
+      customRange.value = String(p.def);
+      customLabel.textContent = mode === 'hourly' ? 'เรทรายชั่วโมง (฿500–1,500)' : 'ระดับงบประมาณ (฿70–3,500)';
+    } else {
+      customWrap.hidden = true;
     }
-    calcStatusMsg.hidden = false;
+    tierChips.forEach((c) => c.classList.toggle('is-selected', c.dataset.tier === mode));
+  }
+
+  function recalc() {
+    const mode = serviceSel.value;
+    const p = PACKAGES[mode];
+    const base = p.price !== undefined ? p.price : Number(customRange.value);
+    if (!customWrap.hidden) {
+      customValEl.textContent = mode === 'hourly' ? `${fmt(base)}/ชม.` : fmt(base);
+    }
+
+    cgiAddonWrap.hidden = !p.photo;
+    const addCgi = p.photo && cgiCheck.checked;
+    const cgiNorm = Number(cgiRange.value);
+    cgiValEl.textContent = fmt(cgiNorm);
+
+    let html = `<div class="calc-line"><span>${p.label}</span><span>${fmt(base)}</span></div>`;
+    let brief = ['=== DEW DESIGN // BRIEF ===', `บริการ: ${p.label} (${fmt(base)})`];
+    let total = base;
+
+    if (p.photo) {
+      if (p.freeCgi) {
+        cgiPriceWrap.hidden = true;
+        cgiToggleText.textContent = 'เซ็ต 5 แถมฟรี CGI Cosplay ในแพ็กเกจ!';
+        if (addCgi) {
+          html += `<div class="calc-line is-save"><span>+ สิทธิ์ฟรี CGI Cosplay</span><span>ฟรี (฿0)</span></div>`;
+          brief.push('CGI Cosplay: ฟรี (รวมในเซ็ต 5)');
+        }
+      } else {
+        cgiPriceWrap.hidden = !addCgi;
+        cgiToggleText.textContent = 'เพิ่ม CGI Cosplay คู่แพ็กถ่ายภาพ (ลดทันที 50%)';
+        if (addCgi) {
+          const disc = Math.round(cgiNorm * 0.5);
+          total += disc;
+          html += `<div class="calc-line"><span>+ CGI (ปกติ ${fmt(cgiNorm)})</span><span>${fmt(cgiNorm)}</span></div>`;
+          html += `<div class="calc-line is-save"><span>ส่วนลดคู่แพ็กถ่ายภาพ (-50%)</span><span>-${fmt(cgiNorm - disc)}</span></div>`;
+          brief.push(`CGI Cosplay: ปกติ ${fmt(cgiNorm)} → ลด 50% เหลือ ${fmt(disc)}`);
+        }
+      }
+    }
+
+    calcLines.innerHTML = html;
+    calcTotal.textContent = fmt(total);
+    brief.push(`ยอดประเมินสุทธิ: ${fmt(total)}`);
+    brief.push('IG: @dedewsirawich | TikTok: @daaasirawit');
+    latestBrief = brief.join('\n');
+  }
+
+  function setCalculatorMode(mode, enableCgi) {
+    serviceSel.value = mode;
+    syncRangeConfig(mode);
+    if (typeof enableCgi === 'boolean') cgiCheck.checked = enableCgi;
+    recalc();
+  }
+
+  serviceSel?.addEventListener('change', () => {
+    syncRangeConfig(serviceSel.value);
+    recalc();
+  });
+  customRange?.addEventListener('input', recalc);
+  cgiCheck?.addEventListener('change', recalc);
+  cgiRange?.addEventListener('input', recalc);
+
+  tierChips.forEach((chip) => {
+    chip.addEventListener('click', () => setCalculatorMode(chip.dataset.tier, chip.dataset.tier === 'set5'));
+  });
+
+  syncRangeConfig(serviceSel.value);
+  recalc();
+
+  document.getElementById('copy-brief-btn')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(latestBrief);
+      copyToast.textContent = 'คัดลอกสรุปบรีฟแล้ว! วางส่งทาง IG @dedewsirawich ได้ทันที';
+    } catch (_e) {
+      copyToast.textContent = 'พร้อมส่งบรีฟแล้ว กดเปิดแท็บ Social QR เพื่อทักแชทได้เลยครับ';
+    }
+    copyToast.hidden = false;
   });
 
   document.querySelectorAll('.copy-handle-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const handle = btn.dataset.copyText;
+      const h = btn.dataset.handle;
       const orig = btn.textContent;
       try {
-        await navigator.clipboard.writeText(handle);
-        btn.textContent = `คัดลอก ${handle} แล้ว ✓`;
-        setTimeout(() => {
-          btn.textContent = orig;
-        }, 2000);
+        await navigator.clipboard.writeText(h);
+        btn.textContent = `คัดลอก ${h} ✓`;
+        setTimeout(() => (btn.textContent = orig), 2000);
       } catch (_e) {
-        btn.textContent = handle;
+        btn.textContent = h;
       }
     });
   });
