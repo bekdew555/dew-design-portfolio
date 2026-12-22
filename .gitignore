@@ -1,0 +1,4 @@
+# Raw uncompressed Drive downloads & old temporary placeholder images
+assets/raw/
+assets/*.jpg
+.DS_Store
